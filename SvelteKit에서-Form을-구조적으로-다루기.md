@@ -1,3 +1,5 @@
+> svelte: 5.14.4, sveltekit: 2.12.1
+
 # 개요
 
 - [Zod](https://zod.dev/)를 이용한 프론트,서버의 스키마 관리 일원화
