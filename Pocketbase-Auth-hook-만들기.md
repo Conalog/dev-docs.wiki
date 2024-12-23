@@ -1,3 +1,5 @@
+> svelte: 5.14.4, sveltekit: 2.12.1, pocketbase: 0.23.0
+
 `src/hooks.server.js`
 ```javascript
 import { pocketBaseAuthUser } from '$lib/hooks/server/pocketbase';
