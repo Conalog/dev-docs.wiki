@@ -7,5 +7,5 @@
 - 
 
 # Sveltekit + Pocketbase
-- [[Pocekbase-DB-연결-인스턴스-사용하기]]
-- [[PocketBase-Auth-hook-만들기]]
+- [[Pocketbase-DB-연결-인스턴스-사용하기]]
+- [[Pocketbase-Auth-hook-만들기]]
