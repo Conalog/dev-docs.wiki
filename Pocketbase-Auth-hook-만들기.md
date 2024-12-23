@@ -13,9 +13,6 @@ import pb from '$lib/db/pocketbase/server';
 /** @type {import('@sveltejs/kit').Handle} */
 export async function pocketBaseAuthUser({ event, resolve }) {
   const { pathname } = event.url;
-  // 특수 경로 처리
-  if (isAuthPath(pathname)) return addAuthCookie(await resolve(event));
-  if (isBypass(pathname)) return await resolve(event);
   // 인증 정보 쿠키에서 가져오기
   pb.authStore.loadFromCookie(event.request.headers.get('cookie') || '');
   try {
