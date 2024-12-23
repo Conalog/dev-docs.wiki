@@ -7,5 +7,7 @@
 - [[SvelteKit 환경 변수 및 설정 다루기]]
 
 # Sveltekit + Pocketbase
+
+- [[Pocketbase의 파일(이미지) 서빙하기]]
 - [[Pocketbase DB 연결 인스턴스 사용하기]]
 - [[Pocketbase Auth hook 만들기]]
