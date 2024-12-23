@@ -1,9 +1,12 @@
 # SvelteKit
 
+## 기반
 - [[SvelteKit 환경 변수 및 설정 다루기]]
 - [[SvelteKit에서 Form을 구조적으로 다루기]]
-- [[인프라 확인용 healthz 응답 만들기]]
 - [[SvelteKit 서비스 레이어 나누어 코드 정리하기]]
+
+## 인프라
+- [[인프라 확인용 healthz 응답 만들기]]
 
 # Sveltekit + Pocketbase
 
