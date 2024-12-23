@@ -5,6 +5,7 @@
 # SvelteKit
 
 - [[SvelteKit 환경 변수 및 설정 다루기]]
+- [[SvelteKit에서 Form을 구조적으로 다루기]]
 
 # Sveltekit + Pocketbase
 
