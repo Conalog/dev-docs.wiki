@@ -1,4 +1,4 @@
-> svelte: 5.14.4, sveltekit: 2.12.1
+> svelte: 5.14.4, sveltekit: 2.12.1, zod: 3.24.1, sveltekit-superforms: 2.22.1
 
 # 개요
 
