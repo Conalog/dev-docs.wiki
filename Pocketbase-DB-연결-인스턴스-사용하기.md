@@ -1,3 +1,5 @@
+> svelte: 5.14.4, sveltekit: 2.12.1, pocketbase: 0.23.0
+
 # 사용법
 ```javascript
 import pb from '$lib/db/pocketbase/server';
