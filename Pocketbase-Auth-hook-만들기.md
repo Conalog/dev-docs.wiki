@@ -1,4 +1,4 @@
-src/hooks.server.js
+`src/hooks.server.js`
 ```javascript
 import { pocketBaseAuthUser } from '$lib/hooks/server/pocketbase';
 import { sequence } from '@sveltejs/kit/hooks';
@@ -6,7 +6,7 @@ import { sequence } from '@sveltejs/kit/hooks';
 export const handle = sequence(pocketBaseAuthUser);
 ```
 
-$lib/hooks/server/pocketbase.js
+`$lib/hooks/server/pocketbase.js`
 ```javascript
 import pb from '$lib/db/pocketbase/server';
 
