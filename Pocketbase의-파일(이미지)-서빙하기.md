@@ -8,25 +8,39 @@
 
 # 예시 구현
 
+`$lib/images/service.js`
+```javascript
+import pb from '$lib/db/pocketbase/server';
+
+/**
+ * PocketBase에서 이미지를 가져오는 함수
+ * @param {string} id - 이미지 ID
+ * @param {string|null} thumb - 썸네일 크기 (옵션)
+ * @returns {Promise<{ body: ReadableStream, contentType: string } | null>} 이미지 데이터 또는 null
+ */
+export const pbFetchImage = async (id, thumb = null) => {
+  const image = await pb.collection('images').getOne(id).catch(() => null);
+  if (!image || !image.image) return null;
+
+  const imageUrl = pb.files.getURL(image, image.image, { thumb });
+  const response = await fetch(imageUrl);
+  return response.ok ? { body: response.body, contentType: response.headers.get('Content-Type') } : null;
+};
+
+```
+
 `src/routes/iamges/[id]/+server.js`
 
 ```javascript
-import pb from '$lib/db/pocketbase/server';
+import { pbFetchImage } from '$lib/images/service';
 import { json } from '@sveltejs/kit';
 
-export async function GET({ url, params }) {
-  const { id } = params;
+/** @type {import('./$types').RequestHandler} */
+export async function GET({ params, url }) {
   const thumb = url.searchParams.get('thumb');
-
-  try {
-    const image = await pb.collection('images').getOne(id);
-    const url = pb.files.getURL(image, image.image, { thumb });
-    const response = await fetch(url);
-    return new Response(response.body, {
-      headers: { 'Content-Type': response.headers.get('Content-Type') },
-    });
-  } catch (e) {
-    return json('fail', { status: 400 });
-  }
+  const image = await pbFetchImage(params.id, thumb);
+  return image
+    ? new Response(image.body, { headers: { 'Content-Type': image.contentType } })
+    : json({ error: 'Image not found' }, { status: 404 });
 }
 ```
