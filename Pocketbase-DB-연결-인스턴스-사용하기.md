@@ -10,14 +10,16 @@ const result = await collection.getOne('[pocketbaseId]')
 
 # 코드
 
-$lib/db/pocketbase/server/index.js
+`$lib/db/pocketbase/server/index.js`
+
 ```javascript
 import pb from './instance';
 
 export { pb as default };
 ```
 
-$lib/db/pocketbase/server/instance.js
+`$lib/db/pocketbase/server/instance.js`
+
 ```javascript
 import { privateConfig } from '$config/private';
 import PocketBase from 'pocketbase';
