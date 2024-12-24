@@ -11,14 +11,14 @@ SvelteKit에서 외부 데이터 소스(데이터베이스 등)를 읽어서, �
 `src/routes/[필요한곳]/+page.svelte`
 ```svelte
 <script>
-import { getUser } from '@lib/users/service';
+import { getUser } from '@lib/user/services';
 
 let user = getUser(id);
 console.log(user);
 </script>
 ```
 
-`@lib/users/service.js`
+`@lib/user/services.js`
 ```javascript
 // 필요한 DB 설정 읽기 
 
