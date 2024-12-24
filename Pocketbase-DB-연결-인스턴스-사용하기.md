@@ -28,7 +28,6 @@ const config = privateConfig.pocketBase.patchData;
 
 /** @type {PocketBase} */
 const pb = new PocketBase(config.url);
-/** @type {PocketBase} */
 
 export default pb;
 ```
