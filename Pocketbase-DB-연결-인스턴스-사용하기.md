@@ -5,7 +5,7 @@
 import pb from '$lib/db/pocketbase/server';
 
 const collection = pb.collection('collection_name');
-const result = await collection.getOne('[pocketbaseId]')
+const result = await collection.getOne('[objectId]')
 ```
 
 # 코드
