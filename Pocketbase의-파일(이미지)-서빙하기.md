@@ -8,7 +8,7 @@
 
 # 예시 구현
 
-`$lib/images/service.js`
+`$lib/image/services.js`
 ```javascript
 import pb from '$lib/db/pocketbase/server';
 
@@ -32,7 +32,7 @@ export const pbFetchImage = async (id, thumb = null) => {
 `src/routes/iamges/[id]/+server.js`
 
 ```javascript
-import { pbFetchImage } from '$lib/images/service';
+import { pbFetchImage } from '$lib/image/services';
 import { json } from '@sveltejs/kit';
 
 /** @type {import('./$types').RequestHandler} */
