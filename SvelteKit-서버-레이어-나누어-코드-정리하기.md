@@ -2,25 +2,25 @@
 
 # 개요
 
-SvelteKit에서 외부 데이터 소스(데이터베이스 등)를 읽어서, 내부에서 사용하기 쉽게 정리하는 레이어 코드 만들기
+SvelteKit에서 외부 데이터 소스(데이터베이스 등)를 읽어서, 내부에서 사용하기 쉽게 정리하는 서버 레이어 코드 만들기
 
-`@lib/[domain]/services.js` 같은 형태의 레이아웃 파일을 만들고 필요한 로직 넣기 
+`@lib/[domain]/server.js` 같은 형태의 레이아웃 파일을 만들고 필요한 로직 넣기 
 
-domain 이름은 단수형을 추천, 내부 파일은 복수형을 추천
+domain 이름과 내부 파일 모두 단수형 추천
 
 # 코드
 
 `src/routes/[필요한곳]/+page.svelte`
 ```svelte
 <script>
-import { getUser } from '@lib/user/services';
+import { getUser } from '@lib/user/server';
 
 let user = getUser(id);
 console.log(user);
 </script>
 ```
 
-`@lib/user/services.js`
+`@lib/user/server.js`
 ```javascript
 // 필요한 DB 설정 읽기 
 
