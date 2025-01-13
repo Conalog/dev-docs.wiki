@@ -1,38 +1,64 @@
-> svelte: 5.14.4, sveltekit: 2.12.1, pocketbase: 0.23.0
+> svelte: 5.17.1, sveltekit: 2.15.2, pocketbase: 0.23.0
 
 `src/hooks.server.js`
 ```javascript
-import { pocketBaseAuthUser } from '$lib/hooks/server/pocketbase';
+import { handleAuth, validateAuth } from '$lib/hooks/server/pocketbase';
 import { sequence } from '@sveltejs/kit/hooks';
 
-export const handle = sequence(pocketBaseAuthUser);
+export const handle = sequence(handleAuth);
 ```
 
 `$lib/hooks/server/pocketbase.js`
+
 ```javascript
-import pb from '$lib/db/pocketbase/server';
+import { createPocketBase } from '$lib/db/pocketbase/server';
+import { isValidUser } from '$src/lib/user/auth/server';
+import { RequestEvent } from '@sveltejs/kit';
+import PocketBase from 'pocketbase';
 
 /** @type {import('@sveltejs/kit').Handle} */
-export async function pocketBaseAuthUser({ event, resolve }) {
+export async function handleAuth({ event, resolve }) {
   const { pathname } = event.url;
-  // 인증 정보 쿠키에서 가져오기
-  pb.authStore.loadFromCookie(event.request.headers.get('cookie') || '');
-  try {
-    // 인증 유효성 검사 및 갱신
-    pb.authStore.isValid && (await pb.collection(pb.authStore.record.collectionName).authRefresh());
-  } catch (error) {
-    // 실패시 인증 정보 초기화
-    pb.authStore.clear();
-  }
-  // 인증 성공시
-  const user = pb.authStore.record;
-  event.locals.user = user; // PocketBase 인증 정보 로컬 변수에 저장
+  const pb = createPocketBase();
 
-  return addAuthCookie(await resolve(event));
+  initAuthStore(pb, event);
+
+  const user = pb.authStore.record;
+  event.locals.user = user;
+  event.locals.pb = pb;
+
+  return setAuthCookie(pb, await resolve(event));
 }
 
-const addAuthCookie = (response) => {
-  response.headers.append('set-cookie', pb.authStore.exportToCookie());
+/** @type {(pb: PocketBase, event: RequestEvent) => void} */
+const initAuthStore = (pb, event) => {
+  pb.authStore.loadFromCookie(event.request.headers.get('cookie') || '');
+  try {
+    if (pb.authStore.isValid) {
+      pb.collection(pb.authStore.record.collectionName).authRefresh();
+    }
+  } catch (error) {
+    console.error('Auth refresh failed:', error);
+    pb.authStore.clear();
+  }
+};
+
+/** @type {(pb: PocketBase, response: Response) => Response} */
+const setAuthCookie = (pb, response) => {
+  const cookie = pb.authStore.exportToCookie();
+  response.headers.append('set-cookie', cookie);
   return response;
 };
+```
+
+`$lib/db/pocketbase/server/index.js`
+
+```javascript
+import { privateConfig } from '$config/private';
+import PocketBase from 'pocketbase';
+
+const config = privateConfig.pocketBase.patchData;
+
+export const createPocketBase = (url = config.url) => new PocketBase(url);
+
 ```
