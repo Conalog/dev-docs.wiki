@@ -1,4 +1,4 @@
-> svelte: 5.14.4, sveltekit: 2.12.1, pocketbase: 0.23.0
+> svelte: 5.17.1, sveltekit: 2.15.2, pocketbase: 0.23.0
 
 # 개요
 
@@ -8,17 +8,19 @@
 
 # 예시 구현
 
-`$lib/image/services.js`
+`$lib/image/server.js`
+
 ```javascript
-import pb from '$lib/db/pocketbase/server';
+import PocketBase from 'pocketbase';
 
 /**
  * PocketBase에서 이미지를 가져오는 함수
+ * @param {PocketBase} pb - PocketBase 인스턴스
  * @param {string} id - 이미지 ID
  * @param {string|null} thumb - 썸네일 크기 (옵션)
  * @returns {Promise<{ body: ReadableStream, contentType: string } | null>} 이미지 데이터 또는 null
  */
-export const pbFetchImage = async (id, thumb = null) => {
+export const pbFetchImage = async (pb. id, thumb = null) => {
   const image = await pb.collection('images').getOne(id).catch(() => null);
   if (!image || !image.image) return null;
 
@@ -32,13 +34,13 @@ export const pbFetchImage = async (id, thumb = null) => {
 `src/routes/iamges/[id]/+server.js`
 
 ```javascript
-import { pbFetchImage } from '$lib/image/services';
+import { pbFetchImage } from '$lib/image/server';
 import { json } from '@sveltejs/kit';
 
 /** @type {import('./$types').RequestHandler} */
-export async function GET({ params, url }) {
+export async function GET({ locals, params, url }) {
   const thumb = url.searchParams.get('thumb');
-  const image = await pbFetchImage(params.id, thumb);
+  const image = await pbFetchImage(locals.pb, params.id, thumb);
   return image
     ? new Response(image.body, { headers: { 'Content-Type': image.contentType } })
     : json({ error: 'Image not found' }, { status: 404 });
