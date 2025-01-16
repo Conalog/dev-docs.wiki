@@ -12,3 +12,7 @@
 - [[Pocketbase DB 연결 인스턴스 사용하기]]
 - [[Pocketbase Auth hook 만들기]]
 - [[Pocketbase의 파일(이미지) 서빙하기]]
+
+### Kubernetes
+
+- [[K9S와 쿠버네티스 연결하기]]
