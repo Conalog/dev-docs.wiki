@@ -1,5 +1,9 @@
 [[Home]]
 
+### Svelte
+
+- [[Svelte5 $effect의 비동기 종속성 문제 팁]]
+
 ### SvelteKit
 
 - [[SvelteKit 환경 변수 및 설정 다루기]]
