@@ -14,7 +14,7 @@
    `az login` <br/><br/>
 2. **쿠버네티스 클러스터 엑세스 자격 증명 가져오기**<br/>
    관리되는 Azure Kubernetes Service (AKS) 클러스터에 연결하기 위해 자격 증명을 가져옵니다. <br/>
-   `az aks get-credentials --admin --name <MyManagedCluster>. --resource-group <MyResourceGroup>` <br/>
+   `az aks get-credentials --admin --name <MyManagedCluster> --resource-group <MyResourceGroup>` <br/>
    - MyManagedCluster : AKS 클러스터의 이름 (Azure에서 확인 가능)<br/>
      경로: [Microsoft Azure](https://portal.azure.com/) -> 모든 리소스 -> 클러스터 이름<br/>
    - MyResourceGroup : 클러스터가 속한 리소스 그룹의 이름<br/>
