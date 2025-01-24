@@ -12,7 +12,6 @@ export const handle = sequence(handleAuth);
 
 ```javascript
 import { createPocketBase } from '$lib/db/pocketbase/server';
-import { isValidUser } from '$src/lib/user/auth/server';
 import { RequestEvent } from '@sveltejs/kit';
 import PocketBase from 'pocketbase';
 
