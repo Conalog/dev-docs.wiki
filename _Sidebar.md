@@ -3,6 +3,7 @@
 ### Svelte
 
 - [[Svelte5 $effect의 비동기 종속성 문제 팁]]
+- [[Svelte5 eCharts 컴포넌트 만들기]]
 
 ### SvelteKit
 
