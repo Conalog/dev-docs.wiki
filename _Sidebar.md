@@ -2,7 +2,7 @@
 
 ### Convention & Editor
 
-- .editorconfig 공통 editor 설정 파일 공유
+- [[.editorconfig 공통 editor 설정 파일 공유]]
 
 ### Svelte
 
