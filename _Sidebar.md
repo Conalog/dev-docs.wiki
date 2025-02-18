@@ -1,5 +1,9 @@
 [[Home]]
 
+### Convention & Editor
+
+- .editorconfig 공통 editor 설정 파일 공유
+
 ### Svelte
 
 - [[Svelte5 $effect의 비동기 종속성 문제 팁]]
