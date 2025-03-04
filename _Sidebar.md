@@ -3,6 +3,7 @@
 ### Convention & Editor
 
 - [[.editorconfig 공통 editor 설정 파일 공유]]
+- [[CLI에서 Github 프라이빗 레포에 접근하는 방법]]
 
 ### Svelte
 
