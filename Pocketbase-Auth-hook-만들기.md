@@ -20,7 +20,13 @@ export async function handleAuth({ event, resolve }) {
   const { pathname } = event.url;
   const pb = createPocketBase();
 
-  initAuthStore(pb, event);
+  pb.authStore.loadFromCookie(event.request.headers.get('cookie') || '');
+  try {
+    if (pb.authStore.isValid) await pb.collection(pb.authStore.baseModel.collectionName).authRefresh();
+  } catch (error) {
+    logger.error('Auth refresh failed:', error);
+    pb.authStore.clear();
+  }
 
   const user = pb.authStore.record;
   event.locals.user = user;
@@ -28,19 +34,6 @@ export async function handleAuth({ event, resolve }) {
 
   return setAuthCookie(pb, await resolve(event));
 }
-
-/** @type {(pb: PocketBase, event: RequestEvent) => void} */
-const initAuthStore = (pb, event) => {
-  pb.authStore.loadFromCookie(event.request.headers.get('cookie') || '');
-  try {
-    if (pb.authStore.isValid) {
-      pb.collection(pb.authStore.record.collectionName).authRefresh();
-    }
-  } catch (error) {
-    console.error('Auth refresh failed:', error);
-    pb.authStore.clear();
-  }
-};
 
 /** @type {(pb: PocketBase, response: Response) => Response} */
 const setAuthCookie = (pb, response) => {
