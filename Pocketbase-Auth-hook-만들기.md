@@ -1,4 +1,4 @@
-> svelte: 5.17.1, sveltekit: 2.15.2, pocketbase: 0.23.0
+> svelte: 5.17.1, sveltekit: 2.15.2, pocketbase: 0.21.5
 
 `src/hooks.server.js`
 ```javascript
