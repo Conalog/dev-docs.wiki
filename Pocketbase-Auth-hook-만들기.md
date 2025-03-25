@@ -28,7 +28,7 @@ export async function handleAuth({ event, resolve }) {
     pb.authStore.clear();
   }
 
-  const user = pb.authStore.model; // pocketbase sdk 23 이상일 경우 record를 써야 읽어옴
+  const user = pb.authStore.model; // pocketbase sdk 22 이상일 경우 record를 써야 읽어옴
   event.locals.user = user;
   event.locals.pb = pb;
 
