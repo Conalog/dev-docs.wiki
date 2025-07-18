@@ -17,6 +17,9 @@
 - [[SvelteKit store, client, server 레이어를 도메인 단위로 나누어 코드 정리하기]]
 - [[인프라 확인용 healthz 응답 만들기]]
 
+### Pocketbase
+- [[upsert 기능 사용하기]]
+
 ### Sveltekit + Pocketbase
 
 - [[Pocketbase DB 연결 인스턴스 사용하기]]
