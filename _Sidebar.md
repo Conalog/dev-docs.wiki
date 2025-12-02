@@ -16,6 +16,7 @@
 - [[SvelteKit에서 Form을 구조적으로 다루기]]
 - [[SvelteKit store, client, server 레이어를 도메인 단위로 나누어 코드 정리하기]]
 - [[인프라 확인용 healthz 응답 만들기]]
+- [[SvelteKit 클라이언트 동시 요청 제한 hook 구현]]
 
 ### Pocketbase
 - [[upsert 기능 사용하기]]
