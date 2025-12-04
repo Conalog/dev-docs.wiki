@@ -21,6 +21,7 @@
 ### Pocketbase
 - [[upsert 기능 사용하기]]
 - [[pb hook에서 base64 사용하기]]
+- [[go로 PocketBase 서버 만들기 (with hook)]]
 
 ### Sveltekit + Pocketbase
 
