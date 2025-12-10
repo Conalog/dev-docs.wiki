@@ -8,6 +8,31 @@ js로 pocketbase를 띄우면 hook이나 migration의 변경에도 별도의 app
 > [!WARNING]
 > js로 생성된 migration, hook은 go에서 사용 할 수 없습니다
 
+# TL;DR
+
+```go
+package main
+
+import (
+	// _ "{pkgPath}/pb_migrations"  // TODO: package path로 바꾸기
+	"github.com/pocketbase/pocketbase"
+	"github.com/pocketbase/pocketbase/plugins/migratecmd"
+)
+
+func main() {
+	app := pocketbase.New()
+
+	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
+		Dir:         "./pb_migrations",
+		Automigrate: true,
+	})
+
+	if err := app.Start(); err != nil {
+		panic(err)
+	}
+}
+```
+
 # 시작하기
 
 go mod init 후 pocketbase pkg를 다운로드 합니다
