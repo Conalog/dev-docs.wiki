@@ -46,13 +46,6 @@ init:
     fi
     @rm -rf ./pocketbase_zip
     @echo "PocketBase {{PB_VERSION}} downloaded successfully!"
-    @echo "Downloading PocketBase from: {{PB_DOWNLOAD_URL}}"
-    @wget --no-verbose --show-progress --progress=bar:force:noscroll "{{PB_DOWNLOAD_URL}}" -O ./pocketbase.zip
-    @unzip -o ./pocketbase.zip -d ./pocketbase_zip
-    @rm -f ./pocketbase.zip
-    @mv ./pocketbase_zip/pocketbase ./pocketbase
-    @chmod +x ./pocketbase
-    @rm -rf ./pocketbase_zip
 
 
 # pocketbase 서버를 실행합니다
