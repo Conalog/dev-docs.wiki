@@ -19,6 +19,8 @@
 - [[SvelteKit 클라이언트 동시 요청 제한 hook 구현]]
 
 ### Pocketbase
+
+- [[pocketbase justfile (javascript)]]
 - [[upsert 기능 사용하기]]
 - [[pb hook에서 base64 사용하기]]
 - [[go로 PocketBase 서버 만들기 (with hook)]]
