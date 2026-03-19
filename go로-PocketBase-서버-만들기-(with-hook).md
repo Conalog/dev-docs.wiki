@@ -8,6 +8,7 @@ js로 pocketbase를 띄우면 hook이나 migration의 변경에도 별도의 app
 > [!WARNING]
 > js로 생성된 migration, hook은 go에서 사용 할 수 없습니다
 
+
 # TL;DR
 
 ```go
@@ -32,6 +33,14 @@ func main() {
 	}
 }
 ```
+
+또는 아래 명령으로 boilerplate code 자동 생성
+
+```shell
+bash <(curl -fsSL https://gist.githubusercontent.com/crmin/7b9e6b462b00cb692a74c9044bf99965/raw/0260ed4366e1367dff9ee62488bc002d7ecea2f8/pocketbase_init.sh) {PACKAGE_NAME}
+```
+
+package 이름은 통상적으로 git repo 이름을 사용합니다.
 
 # 시작하기
 
