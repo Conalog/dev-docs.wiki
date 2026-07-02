@@ -14,7 +14,7 @@ js로 pocketbase를 띄우면 hook이나 migration의 변경에도 별도의 app
 pb-init 실행해서 scaffoling
 
 ```sh
-go run github.com/crmin/pb-init@latest
+go run github.com/crmin/pb-init@latest -r
 ```
 
 또는,
