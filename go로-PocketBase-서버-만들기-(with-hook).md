@@ -6,10 +6,18 @@ js로 pocketbase를 띄우면 hook이나 migration의 변경에도 별도의 app
 추가로 js hook은 loading 순서, hook naming convention 등 file name에 제약이 있는 반면 go hook은 golang으로 코딩 할 떄 처럼 더 자유로운 개발이 가능합니다.
 
 > [!WARNING]
-> js로 생성된 migration, hook은 go에서 사용 할 수 없습니다
+> ~js로 생성된 migration, hook은 go에서 사용 할 수 없습니다~ jsvm plugin을 추가하면 사용 가능합니다
 
 
 # TL;DR
+
+pb-init 실행해서 scaffoling
+
+```sh
+go run github.com/crmin/pb-init@latest
+```
+
+또는,
 
 ```go
 package main
